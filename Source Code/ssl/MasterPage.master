@@ -1,0 +1,124 @@
+<%@ Master Language="VB" CodeFile="MasterPage.master.vb" Inherits="MasterPage"  %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head runat="server">
+    <title>Untitled Page</title>
+    <LINK href="../style.css" type="text/css" rel="stylesheet"/>  
+    <meta http-equiv="Cache-Control" content="max-age=0"/>
+    <META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+    <META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
+    <META HTTP-EQUIV="CACHE-CONTROL" CONTENT="no-store">
+    <META HTTP-EQUIV="CACHE-CONTROL" CONTENT="must-revalidate" />
+    
+    
+	<script language="javascript" type="text/javascript" src="../wysiwyg.js"></script> 
+</head>
+<script language="JavaScript" type="text/javascript">
+function DelLink(url,formName,method,pid,FIXA){
+if(confirm('Are you sure you want to delete this distribution?')) {
+	//alert(FIXA);
+    // alert(pid);
+	//alert(getCookie("list_ccsrf"));
+	//if(FIXA==getCookie("list_ccsrf"))
+	 formObj = document.getElementById(formName);
+	  formObj.method = method;
+	  formObj.action = url;
+	  document.forms[formName].elements["pid2"].value = pid;
+	   //document.getElementById("pid").value=pid;
+	  //alert("test");
+	  formObj.submit();
+	  
+	}
+}
+</script>
+<script language="JavaScript" type="text/javascript">
+function doLink(url,formName,method,FIXA){
+	if(FIXA==getCookie("FIXATION"))
+	{ formObj = document.getElementById(formName);
+	  formObj.method = method
+	  
+	  formObj.action = url
+	  formObj.submit();
+	  }
+	
+}
+</script>
+<script language="JavaScript">
+  javascript:window.history.forward(1);
+  function getCookie(c_name)
+{
+var i,x,y,ARRcookies=document.cookie.split(";");
+for (i=0;i<ARRcookies.length;i++)
+{
+  x=ARRcookies[i].substr(0,ARRcookies[i].indexOf("="));
+  y=ARRcookies[i].substr(ARRcookies[i].indexOf("=")+1);
+  x=x.replace(/^\s+|\s+$/g,"");
+  if (x==c_name)
+    {
+    return unescape(y);
+    }
+  }
+}
+  
+  
+</script>
+
+<body>
+<form NAME="test_form" ID="test_form" >
+<input TYPE="hidden" NAME="acc2" VALUE="logout">
+<input TYPE="hidden" NAME="csrf" VALUE="<%=csrfcode()%>">
+<input TYPE="hidden" NAME="csrf2" VALUE="<%=Session("FIXATION")%>">
+</form>
+
+<form NAME="del_form" ID="del_form" >
+<input TYPE="hidden" NAME="pid2" id="pid2" VALUE="">
+<input TYPE="hidden" NAME="csrf" VALUE="<%=dcsrfcode()%>">
+</form>
+
+    <form id="form1" runat="server">
+    <div>
+        <table width="100%">
+            <tr>
+                <td style="height: 45px; background-color: cornflowerblue" >
+                    <span style="font-size: 16pt; color: #ffffff; font-family: Arial">Government Polytechnic
+                        College, Seoni (MP) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                        &nbsp; &nbsp; &nbsp;&nbsp; USER-<asp:Label ID="Label1" runat="server"></asp:Label></span></td>
+            </tr>
+            <tr>
+                <td style="height: 32px" align="right" >
+                    <asp:Panel ID="Panel1" runat="server" Width="50%" Visible="False">
+                     | <a href="list.aspx">Stock List</a> |
+                    <a href="stafflist.aspx">Staff List</a> | <a href="chpass.aspx">Change Password</a> |<a  onClick="doLink('login.aspx','test_form','GET','<%=Session("FIXATION")%>');" href="#">Logout</a> <%--<a href="login.aspx?acc1=logout">Logout</a>--%> |
+                    </asp:Panel>
+                    <asp:Panel ID="Panel3" runat="server" Width="50%" Visible="False">
+                        &nbsp;<a href="alumlist.aspx">Alumni</a> | <a href="achlist.aspx">Achivement</a>
+                     | <a href="courselist.aspx">Courses</a> <%--| <a href="edit_news.aspx">Update Notice</a> |  <a href="edit_events.aspx"> 
+                         Update Latest Events</a> | <a href="edit_janb.aspx">Janbhagidari</a>--%> | <a href="log_file.aspx">Log File</a> |
+                    </asp:Panel>
+                    <asp:Panel ID="pnltpo" runat="server" Width="50%" Visible="False">
+                        <a href="tpolist.aspx">Manage TPO</a> | <a href="chpass.aspx">Change Password</a>
+                        | <a  onClick="doLink('login.aspx','test_form','GET','<%=Session("FIXATION")%>');" href="#">Logout</a> | 
+                    </asp:Panel>
+                    <asp:Panel ID="Panel2" runat="server" Width="50%" Visible="False">
+                        <a href="login.aspx">Your Session is Expaire Click here and Login Again</a>
+                    </asp:Panel>
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>
+        <asp:contentplaceholder id="ContentPlaceHolder1" runat="server">
+        </asp:contentplaceholder>
+                </td>
+            </tr>
+            <tr>
+                <td >
+                </td>
+            </tr>
+        </table>
+        &nbsp;
+    </div>
+    </form>
+</body>
+</html>

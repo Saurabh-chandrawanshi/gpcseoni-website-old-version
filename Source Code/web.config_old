@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <connectionStrings>
+    <add name="Connection1" connectionString="server=174.133.16.34;database=admuser;uid=newuser;password=assure123;" />
+  </connectionStrings>
+  <system.webServer>
+    <security>
+      <authentication>
+        <basicAuthentication enabled="true" />
+      </authentication>
+    </security>
+    <defaultDocument>
+      <files>
+        <clear />
+        <add value="Default.htm" />
+        <add value="Default.asp" />
+        <add value="index.htm" />
+        <add value="Default.aspx" />
+        <add value="index.php" />
+        <add value="index.html" />
+        <add value="index.aspx" />
+      </files>
+    </defaultDocument>
+    <httpRedirect enabled="false">
+      <clear />
+    </httpRedirect>
+    <handlers>
+      <remove name="PHP5-CGI" />
+      <add name="PHP via FastCGI (*.php)" path="*.php" verb="GET,HEAD,POST,DEBUG" modules="FastCgiModule" scriptProcessor="C:\php5\php-cgi.exe" resourceType="File" />
+      <add name="ASPClassic (*.htr)" path="*.htr" verb="GET,HEAD,POST,DEBUG" modules="IsapiModule" scriptProcessor="C:\Windows\system32\inetsrv\asp.dll" resourceType="File" />
+      <add name="ASPClassic (*.cdx)" path="*.cdx" verb="GET,HEAD,POST,DEBUG" modules="IsapiModule" scriptProcessor="C:\Windows\system32\inetsrv\asp.dll" resourceType="File" />
+      <add name="ASPClassic (*.asa)" path="*.asa" verb="GET,HEAD,POST,DEBUG" modules="IsapiModule" scriptProcessor="C:\Windows\system32\inetsrv\asp.dll" resourceType="File" />
+    </handlers>
+    <httpProtocol>
+      <customHeaders>
+        <clear />
+        <add name="X-Powered-By" value="ASP.NET" />
+      </customHeaders>
+    </httpProtocol>
+  </system.webServer>
+  <system.web>
+    <authentication mode="Forms" />
+    <compilation debug="true" />
+    <customErrors mode="RemoteOnly" defaultRedirect="error.aspx"/>
+      <!--<error statusCode="404" redirect="http://www.govtpolycseoni.com" />
+    </customErrors>-->
+    <machineKey validationKey="E90BB7CB4E9F3DF68695987EC703C5D53843E03DE71E83E7CB917C0DF7B3F699AD031A518E24FADA42D45C8D47696B1A1C4F8AA8F720A2694654C02D9C53DA82" decryptionKey="1DC7210BB3F320469E1C073BB3BEA34A4707928F384F7041" validation="SHA1" />
+  </system.web>
+</configuration>

@@ -1,0 +1,125 @@
+<html>
+
+<head>
+<Script>
+///////////////////
+//www.fortochka.com
+//Alexander Babichev 2006 Coopyright
+//This script is free for private use. Otherwise a $10 fee per a site is required.
+//the script can be modified but the copyright notice should be left unchanged.
+///////////////////
+
+
+var pic = new Array()
+
+function banner(name, width, link)
+{
+	this.name = name
+	this.width = width
+	this.link = link
+   }
+
+pic[0] = new banner('images/index_clip_image002.jpg',150,'#')
+pic[1] = new banner('images/index_clip_image002_0000.jpg',150,'#')
+pic[2] = new banner('images/index_clip_image002_0001.jpg',150,'#')
+pic[3] = new banner('images/index_clip_image002_0002.jpg',150,'#')
+pic[4] = new banner('images/index_clip_image002_0003.jpg',150,'#')
+pic[5] = new banner('images/index_clip_image002_0004.jpg',150,'#')
+pic[6] = new banner('images/index_clip_image002_0005.jpg',150,'#')
+
+var speed = 15
+
+var kk = pic.length
+var ii
+var hhh
+var nnn
+var myInterval
+var myPause
+var mode = 0
+
+
+var imgArray = new Array(kk)
+var myLeft = new Array(kk)
+
+for (ii=0;ii<kk;ii++){
+imgArray[ii] = new Image()
+imgArray[ii].src = pic[ii].name
+imgArray[ii].width = pic[ii].width
+
+	hhh=0 
+	for (nnn=0;nnn<ii;nnn++){
+		hhh=hhh+pic[nnn].width
+	}
+	myLeft[ii] = hhh
+}
+
+function ready(){
+	for (ii=0;ii<kk;ii++){ 
+		if (document.images[ii].complete == false){
+			return false	
+			break
+		}
+	}
+return true
+}
+
+
+function startScrolling(){
+	if (ready() == true){		
+		window.clearInterval(myPause)
+		myInterval = setInterval("autoScroll()",speed)	
+	}
+}	
+	
+
+function autoScroll(){
+	for (ii=0;ii<kk;ii++){
+		myLeft[ii] = myLeft[ii] - 1
+		
+	if (myLeft[ii] == -(pic[ii].width)){
+		hhh = 0
+		for (nnn=0;nnn<kk;nnn++){
+			if (nnn!=ii){
+				hhh = hhh + pic[nnn].width
+			}			
+		}
+		myLeft[ii] =  hhh
+	}
+		
+				
+		document.images[ii].style.left = myLeft[ii]
+	}
+	mode = 1
+}
+
+function stop(){
+	if (mode == 1){
+		window.clearInterval(myInterval)
+	}
+	if (mode == 0){
+		window.clearInterval(myPause)
+	}	
+}
+
+function go(){
+	if (mode == 1){
+		myInterval = setInterval("autoScroll()",speed)
+	}
+	if (mode == 0){
+		myPause = setInterval("startScrolling()",1000)
+	}	
+}
+
+myPause = setInterval("startScrolling()",1000)
+</Script>
+
+<body>
+<Script>
+for (ii=0;ii<kk;ii++){
+document.write('<a href = ' + pic[ii].link +' target="_parent"><img space=0 hspace=0 vspace=0 border=0  style=position:absolute;top:0;left:' + myLeft[ii]  + '; src=' + pic[ii].name + ' onMouseOver=stop() onMouseOut=go()></a>')
+}
+</Script>
+
+</body>
+
+</html>

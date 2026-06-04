@@ -1,0 +1,210 @@
+/* CSS Document */
+body {
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+.mainbg{
+	background-image:url(../images/sivnicollage_01.gif);
+	background-repeat:repeat-x;
+}
+/*rounded Bg css Open*/
+.roundbg1{
+	background-image:url(../images/sivnicollage_03.gif);
+	background-repeat:no-repeat;
+	width:22px;
+	height:780px;
+	background-position: right top;
+
+	}
+.roundbg2{
+	background-image:url(../images/sivnicollage_05.gif);
+	background-repeat:repeat-x;
+	background-position:top;
+	height:780px;
+	}
+.roundbg3{
+	background-image:url(../images/sivnicollage_06.gif);
+	background-repeat:no-repeat;
+	height:780px;
+	}
+.roundbg4{
+	background-image:url(../images/1_76.gif);
+	background-repeat:repeat-y;
+	}
+.roundbg5{
+	background-image:url(../images/sivnicollage_98.gif);
+	background-repeat:no-repeat;
+	}
+.roundbg6{
+	background-image:url(../images/sivnicollage_93.gif);
+	background-repeat:repeat-x;
+	}
+.roundbg7{
+	background-image:url(../images/sivnicollage_87.gif);
+	background-repeat:no-repeat;
+	}
+.roundbg8{
+	background-image:url(../images/sivnicollage_78.gif);
+	background-repeat:repeat-y;
+	width:22px;
+	}
+/*rounded Bg css close*/
+
+/*Button css open*/
+.button{
+background-image:url(../images/button_10.gif);
+height:33px;
+width:114px;
+background-repeat:no-repeat;
+background-position:center;
+}
+/*close*/
+.login{
+background-image:url(../images/sivnicollage_19.gif);
+background-repeat:no-repeat;
+height:93px;
+width:217px;
+}
+
+
+.img1{
+background-image:url(../images/1_39.gif);
+background-repeat:no-repeat;
+background-position:bottom right;
+}
+.img2{
+background-image:url(../images/1_41.gif);
+background-repeat:repeat-x;
+background-position:bottom;
+}
+.img3{
+background-image:url(../images/1_43.gif);
+background-repeat:no-repeat;
+background-position:bottom left;
+}
+.img4{
+background-image:url(../images/1_48.gif);
+background-repeat:repeat-y;
+background-position:left;
+}
+.img5{
+background-image:url(../images/1_50.gif);
+background-repeat:no-repeat;
+background-position:top left;
+}
+.img6{
+background-image:url(../images/1_41.gif);
+background-repeat:repeat-x;
+background-position:center bottom;
+
+}
+.img7{
+background-image:url(../images/3_50.gif);
+background-repeat:no-repeat;
+background-position:top right;
+}
+.img8{
+background-image:url(../images/sivnicollage_50.gif);
+background-repeat:repeat-y;
+background-position:right;
+}
+.para1 {
+	font-family:"Kruti Dev 010";
+	font-size: 20px;
+	color: #003366;
+	line-height: 22px;
+}
+.para {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #003366;
+	line-height: 22px;
+}
+.para a{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #003366;
+	line-height: 22px;
+	text-decoration:none;
+}
+.para a:hover{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #003366;
+	line-height: 22px;
+	text-decoration:underline;
+}
+.mainhead {
+	font-family: Georgia, "Times New Roman", Times, serif;
+	font-size: 17px;
+	color: #FF3300;
+	font-weight: bold;
+
+}
+.mainhead1 {
+	font-family:"Kruti Dev 010";
+	font-size: 20px;
+	color: #FF3300;
+	font-weight: bold;
+
+}
+.head1 {
+
+	font-family: Georgia, "Times New Roman", Times, serif;
+	font-size: 12px;
+	color: #003366;
+	font-weight: bold;
+}
+.left_navi_bg{
+background-image:url(../images/link_bg.gif);
+background-repeat:no-repeat;
+height:148px;
+width:213px;
+background-position:center;
+}
+.left_link{
+background-image:url(../images/left_menu.gif);
+background-position:left;
+background-repeat:no-repeat;
+width:160px;
+height:35px;
+}
+.left_link1{
+background-image:url(../images/left_menu1.gif);
+background-position:left;
+background-repeat:no-repeat;
+width:160px;
+height:35px;
+}
+.left_link2{
+background-image:url(../images/left_menu2.gif);
+background-position:left;
+background-repeat:no-repeat;
+width:160px;
+height:35px;
+}
+.left_menu{
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#333333;
+font-weight:bold;
+margin-left:20px;
+}
+.left_menu a{
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#333333;
+font-weight:bold;
+
+text-decoration:none;
+}
+.left_menu a:hover{
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#333333;
+font-weight:bold;
+
+text-decoration:underline;
+}

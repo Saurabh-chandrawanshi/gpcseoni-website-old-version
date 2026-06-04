@@ -1,0 +1,57 @@
+.topnavi {
+	font-family: Verdana, Arial, Helvetica, sans-serif, Kundli;
+	font-size: 10px;
+	font-weight: bold;
+	color: #FFFFFF;
+}
+.menuback {
+	background-image: url(menuback.png);
+	background-repeat: no-repeat;
+}
+.wtext {
+
+	font-family: Verdana, Arial, Helvetica, sans-serif, Kundli;
+	font-size: 11px;
+	font-weight: bold;
+	color: #FFFFFF;
+}
+.partext {
+
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #000000;
+}
+.btn {
+	font-family: Verdana, Arial, Helvetica, sans-serif, Kundli;
+	font-size: 12px;
+	font-weight: normal;
+	color: #333333;
+	border: 1px ridge #4c7ccf;
+	height: 28px;
+
+
+}
+.head1
+{   FONT-SIZE: 12pt;
+	font-weight :bold ;
+    COLOR:Navy ;
+    FONT-FAMILY: Arial, Helvetica, sans serif
+}
+.head2
+{   FONT-SIZE: 11pt;
+	font-weight :bold ;
+    COLOR:Red ;
+    FONT-FAMILY: Arial, Helvetica, sans serif
+}
+A
+{
+    FONT-SIZE: 10pt;
+    COLOR: #003399;
+    FONT-FAMILY: Arial, Helvetica, sans serif;
+    text-decoration:none;
+}
+
+A:hover
+{
+    TEXT-DECORATION: underline;
+}
